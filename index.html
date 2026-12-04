@@ -40,7 +40,7 @@ a{color:var(--g)}
 .brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px}
 .brand b{font:700 20px/1 "Barlow Semi Condensed",sans-serif}
 .brand small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
-.mark{width:36px;height:36px;border-radius:9px;background:var(--y);display:grid;place-items:center;flex:none}
+.mark{width:36px;height:36px;border-radius:9px;overflow:hidden;display:grid;place-items:center;flex:none}
 .nav{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;border:0;background:none;text-align:left;cursor:pointer;color:var(--mut);min-height:44px}
 .nav:hover{background:var(--s2);color:var(--ink)}
 .nav.on{background:var(--ys);color:var(--y)}
@@ -60,7 +60,21 @@ main{padding:20px max(16px,3vw) 110px;max-width:1120px;width:100%}
 </style>
 <div class="shell">
 <aside class="side" id="side">
- <div class="brand"><div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><div><b>Asistente Tráfico</b><small>Apoyo al agente de Tráfico · v1.2</small></div></div>
+ <div class="brand"><div class="mark"><svg viewBox="0 0 512 512" width="36" height="36" aria-hidden="true">
+<defs><radialGradient id="mkh3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffd400"/><stop offset="1" stop-color="#ffd400" stop-opacity="0"/></radialGradient>
+<radialGradient id="mkb3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bfe0ff"/><stop offset=".4" stop-color="#2f8cff"/><stop offset="1" stop-color="#2f8cff" stop-opacity="0"/></radialGradient></defs>
+<rect width="512" height="512" fill="#0a0d10"/>
+<circle cx="256" cy="300" r="190" fill="url(#mkh3)" opacity=".35"/>
+<path d="M136 196 Q256 150 376 196" stroke="#cfd5d8" stroke-width="20" fill="none" stroke-linecap="round"/>
+<rect x="110" y="184" width="44" height="26" rx="10" fill="#222"/><rect x="358" y="184" width="44" height="26" rx="10" fill="#222"/>
+<path d="M186 214 Q256 176 326 214 L336 330 Q256 372 176 330 Z" fill="#f2f4f1"/>
+<path d="M200 214 Q256 186 312 214 L316 238 Q256 214 196 238 Z" fill="#8fbfe0" opacity=".8"/>
+<circle cx="256" cy="292" r="46" fill="#fffbe0" stroke="#111" stroke-width="10"/>
+<path d="M178 340 Q256 368 334 340" stroke="#0f5c2e" stroke-width="12" fill="none"/>
+<rect x="236" y="370" width="40" height="96" rx="16" fill="#151515"/>
+<circle cx="150" cy="150" r="46" fill="url(#mkb3)"/><circle cx="362" cy="150" r="46" fill="url(#mkb3)"/>
+<rect x="138" y="144" width="24" height="12" rx="4" fill="#2f8cff"/><rect x="350" y="144" width="24" height="12" rx="4" fill="#2f8cff"/>
+</svg></div><div><b>Asistente Tráfico</b><small>Apoyo al agente de Tráfico · v1.2</small></div></div>
 </aside>
 <div>
  <div class="chk" aria-hidden="true"></div>
@@ -74,6 +88,39 @@ main{padding:20px max(16px,3vw) 110px;max-width:1120px;width:100%}
 </div>
 </div>
 <nav class="bnav" id="bnav"></nav>
+<style>
+/* --- inicio simplificado --- */
+.home .banner{min-height:0;margin-bottom:-28px}
+.home .banner .txt{padding:18px 20px 0}
+.home .banner h2{font-size:clamp(26px,4vw,40px);margin:0;max-width:16ch}
+@media(min-width:601px){.home .banner{height:230px}.home .banner .txt{max-width:50%;padding-top:28px}}
+@media(max-width:600px){.home .banner>svg{height:170px}}
+.hsearch{position:relative;z-index:2;display:flex;align-items:center;gap:8px;background:var(--s1);border:2px solid var(--y);border-radius:16px;padding:6px 6px 6px 14px;margin:0 10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.hsearch svg{color:var(--y);flex:none}
+.hsearch input{border:0!important;background:none!important;padding:8px 4px!important;font-size:17px!important;min-height:48px!important}
+.hsearch .btn{min-height:48px;border-radius:12px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;margin-bottom:4px}
+.quick::-webkit-scrollbar{display:none}
+.qk{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:74px;padding:10px 4px;border-radius:14px;border:1px solid var(--line);background:var(--s1);cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)}
+.qk .em{font-size:26px;line-height:1}
+.qk:hover,.qk:active{border-color:var(--y)}
+.bigcta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--y);color:#111;border:0;border-radius:16px;padding:16px;margin:4px 0 14px;cursor:pointer}
+.bigcta .ic{width:48px;height:48px;border-radius:12px;background:rgba(0,0,0,.12);display:grid;place-items:center;flex:none}
+.bigcta>span:nth-child(2){flex:1}
+.bigcta b{display:block;font:700 22px/1.1 "Barlow Semi Condensed",sans-serif}
+.bigcta small{font-size:14px;color:#3b3200}
+.home .tiles{gap:10px}
+.home .tile{align-items:center;text-align:center;justify-content:center;min-height:118px;gap:8px;padding:14px 8px}
+.home .tile .ic{width:54px;height:54px;border-radius:14px}
+.home .tile b{font-size:20px}
+.home .tile span{font-size:13px}
+.home .legal{text-align:center}
+.filt summary{cursor:pointer;color:var(--y);font-weight:600;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
+.filt summary::before{content:"⚙";font-size:16px}
+.filt summary::-webkit-details-marker{display:none}
+.filt{margin-top:4px}
+</style>
+
 
 <style>
 .banner{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:clamp(250px,30vw,330px);margin-bottom:14px;background:#05070a}
@@ -627,7 +674,9 @@ const ICONS = {
   chat: '<path d="M4 5h16v11H9l-5 4z"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',
   check: '<path d="M5 12l5 5 9-10"/>',
-  upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>'
+  upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>'
 };
 const ic = (n, s = 22) => { const sp = document.createElement('span'); sp.style.display = 'inline-flex'; sp.innerHTML = `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`; return sp; };
 function toast(t) { const el = h('div', { class: 'toast', role: 'status' }, t); document.body.append(el); setTimeout(() => el.remove(), 2600); }
@@ -877,7 +926,7 @@ REGLAS OBLIGATORIAS:
    ===================================================================== */
 const State = { view: null, params: {}, stack: [], case: null, photos: [], tip: null, foto: null };
 const VIEWS = {};
-const TITLES = { inicio: 'Inicio', intervencion: 'Nueva intervención', tipificar: 'Tipificar infracción', codificado: 'Codificado de sanciones', ficha: 'Ficha de infracción', foto: 'Análisis fotográfico', comentarios: 'Comentarios de la denuncia', hechos: 'Exposición de hechos', normativa: 'Consulta normativa', articulo: 'Artículo', consulta: 'Asistente jurídico', historial: 'Historial de intervenciones', actualizar: 'Actualizar datos', caso: 'Intervención', ajustes: 'Ajustes y privacidad' };
+const TITLES = { inicio: 'Asistente Tráfico', intervencion: 'Nueva intervención', tipificar: 'Tipificar infracción', codificado: 'Codificado de sanciones', ficha: 'Ficha de infracción', foto: 'Análisis fotográfico', comentarios: 'Comentarios de la denuncia', hechos: 'Exposición de hechos', normativa: 'Consulta normativa', articulo: 'Artículo', consulta: 'Asistente jurídico', historial: 'Historial de intervenciones', actualizar: 'Actualizar datos', caso: 'Intervención', ajustes: 'Ajustes y privacidad' };
 const MENU = [['inicio', 'home', 'Inicio'], ['intervencion', 'plus', 'Nueva intervención'], ['tipificar', 'scale', 'Tipificar'], ['codificado', 'book', 'Codificado'], ['foto', 'camera', 'Análisis foto'], ['comentarios', 'pen', 'Comentarios'], ['hechos', 'doc', 'Exposición hechos'], ['normativa', 'law', 'Normativa'], ['consulta', 'chat', 'Asistente jurídico'], ['historial', 'clock', 'Historial'], ['actualizar', 'upload', 'Actualizar datos'], ['ajustes', 'gear', 'Ajustes']];
 const BNAV = [['inicio', 'home', 'Inicio'], ['tipificar', 'scale', 'Tipificar'], ['codificado', 'book', 'Codificado'], ['normativa', 'law', 'Normativa'], ['historial', 'clock', 'Historial']];
 function go(v, p = {}, push = true) { if (OFFLINE && AI_ONLY.includes(v)) { toast('Disponible solo en la versión online con IA'); return; } if (push && State.view) State.stack.push({ v: State.view, p: State.params }); State.view = v; State.params = p; render(); window.scrollTo(0, 0); try { history.replaceState(null, '', '#' + v); } catch (e) {} }
@@ -968,26 +1017,25 @@ const HERO_SVG = `<svg viewBox="0 0 800 330" preserveAspectRatio="xMaxYMax slice
 <path d="M610 118 L640 118" stroke="#0f5c2e" stroke-width="3"/>
 </g>
 </svg>`;
+const QUICK = [['📱', 'Móvil', 'teléfono móvil'], ['🍺', 'Alcohol', 'alcohol'], ['⚡', 'Velocidad', 'limitada la velocidad'], ['🔒', 'Cinturón', 'cinturón'], ['🪖', 'Casco', 'casco'], ['🔧', 'ITV', 'ITV'], ['📄', 'Seguro', 'SOA 2'], ['🪪', 'Permiso', 'careciendo de autorización administrativa']];
 function banner() {
   const b = h('section', { class: 'banner' });
   b.innerHTML = HERO_SVG;
-  b.prepend(h('div', { class: 'txt' },
-    h('span', { class: 'kick' }, ic('check', 14), 'Codificado DGT ' + (D.codMeta ? D.codMeta.fecha : '') + ' integrado'),
-    h('h2', null, 'Del hecho al boletín, ', h('span', null, 'con el precepto exacto')),
-    h('p', null, 'Tipifica en segundos, redacta comentarios y exposiciones de hechos y consulta la norma íntegra. Cada código, importe y punto sale del dato oficial, nunca de la IA.'),
-    h('div', { class: 'cta' }, h('button', { class: 'btn pri', onclick: () => { State.case = null; go('intervencion'); } }, ic('plus', 18), 'Nueva intervención'), h('button', { class: 'btn', style: 'background:rgba(0,0,0,.45)', onclick: () => go('tipificar') }, ic('scale', 18), 'Tipificar ya'))));
+  b.prepend(h('div', { class: 'txt' }, h('h2', null, 'Del hecho al boletín, ', h('span', null, 'con el precepto exacto'))));
   return b;
 }
+function goSearch(q) { const st = State.codF || (State.codF = { q: '', norma: '', grav: '', puntos: false, resp: '', n: 50 }); st.q = q; st.n = 50; go('codificado'); }
 VIEWS.inicio = () => {
-  const tiles = [['intervencion', 'plus', 'Nueva intervención', 'Registrar hechos, vehículos y fotos y analizarlo todo', 1], ['tipificar', 'scale', 'Tipificar infracción', 'Conducta → precepto, código, importe y puntos'], ['codificado', 'book', 'Codificado de sanciones', D.cod ? D.cod.length + ' infracciones DGT · búsqueda' : 'Cargando…'], ['foto', 'camera', 'Análisis fotográfico', 'Lo observado, lo posible y lo que hay que comprobar'], ['comentarios', 'pen', 'Redacción de comentarios', '4 propuestas para el boletín de denuncia'], ['hechos', 'doc', 'Exposición de hechos', '5 estilos, editable, detecta lagunas'], ['normativa', 'law', 'Consulta normativa', 'LSV, RGC, RGV, RGCond, LSOA y CP + asistente'], ['historial', 'clock', 'Historial', Vault.cases.length + ' intervenciones guardadas']];
-  const ptsN = D.cod ? D.cod.filter(r => r.ptos > 0).length : 0;
-  return h('div', null,
+  const tiles = [['codificado', 'book', 'Codificado', 'Importe y puntos'], ['tipificar', 'scale', 'Tipificar', 'Conducta → artículo'], ['normativa', 'law', 'Normativa', 'Leyes y reglamentos'], ['historial', 'clock', 'Historial', Vault.cases.length ? Vault.cases.length + ' guardadas' : 'Tus intervenciones'], ['foto', 'camera', 'Foto', 'Analizar imagen'], ['comentarios', 'pen', 'Comentarios', 'Para el boletín'], ['hechos', 'doc', 'Hechos', 'Exposición redactada'], ['consulta', 'chat', 'Asistente', 'Pregunta jurídica']];
+  const q = h('input', { type: 'search', id: 'home_q', placeholder: 'Busca: móvil, ITV…', enterkeyhint: 'search', onkeydown: e => { if (e.key === 'Enter' && e.target.value.trim()) goSearch(e.target.value.trim()); } });
+  return h('div', { class: 'home' },
     banner(),
-    h('div', { class: 'stats' }, h('div', { class: 'stat' }, h('b', null, D.cod ? D.cod.length : '…'), h('span', null, 'códigos DGT ' + (D.codMeta ? D.codMeta.fecha : ''))), h('div', { class: 'stat' }, h('b', null, ptsN || '…'), h('span', null, 'con detracción de puntos')), h('div', { class: 'stat' }, h('b', null, NORMAS.filter(n => n.cargada).length), h('span', null, 'normas cargadas'))),
+    h('form', { class: 'hsearch', onsubmit: e => { e.preventDefault(); if (q.value.trim()) goSearch(q.value.trim()); } }, ic('search', 22), q, h('button', { class: 'btn pri', type: 'submit', 'aria-label': 'Buscar' }, 'Buscar')),
+    h('div', { class: 'quick' }, QUICK.map(([e, t, qq]) => h('button', { class: 'qk', onclick: () => goSearch(qq) }, h('span', { class: 'em', 'aria-hidden': 'true' }, e), t))),
     caseBanner(),
-    h('div', { class: 'tiles' }, tiles.filter(([v]) => !(OFFLINE && AI_ONLY.includes(v))).map(([v, i, t, s, main]) => h('button', { class: 'tile' + (main ? ' main' : ''), onclick: () => v === 'intervencion' ? (State.case = null, go(v)) : go(v) }, h('span', { class: 'ic' }, ic(i, 24)), h('b', null, t), h('span', null, s)))),
-    h('p', { class: 'sub', style: 'margin-top:16px' }, 'Fuentes: Guía codificada DGT (07/10/2026) · LSV, RGC y RGV consolidados a 26/06/2026 · RGCond 06/12/2023 · LSOA 18/02/2026 · Ley 5/2025 · Código Penal 09/04/2026. Revisa la vigencia en Ajustes → Fuentes.'),
-    h('p', { class: 'legal' }, 'Herramienta independiente de apoyo al servicio. No es una aplicación oficial de la Guardia Civil ni de la Dirección General de Tráfico, ni sustituye a sus sistemas e instrucciones.'));
+    h('button', { class: 'bigcta', onclick: () => { State.case = null; go('intervencion'); } }, h('span', { class: 'ic' }, ic('plus', 26)), h('span', null, h('b', null, 'Nueva intervención'), h('small', null, 'Registra el hecho paso a paso')), ic('chev', 22)),
+    h('div', { class: 'tiles' }, tiles.filter(([v]) => !(OFFLINE && AI_ONLY.includes(v))).map(([v, i, t, s]) => h('button', { class: 'tile', onclick: () => go(v) }, h('span', { class: 'ic' }, ic(i, 28)), h('b', null, t), h('span', null, s)))),
+    h('p', { class: 'legal' }, 'Datos: codificado DGT ' + (D.codMeta ? D.codMeta.fecha : '') + ' · ', h('a', { href: '#', onclick: e => { e.preventDefault(); go('ajustes'); } }, 'ver fuentes y vigencia'), h('br'), 'Herramienta independiente de apoyo. No es una aplicación oficial de la Guardia Civil ni de la DGT.'));
 };
 
 /* ---------- NUEVA INTERVENCIÓN / EDITAR CASO ---------- */
@@ -1212,11 +1260,13 @@ VIEWS.codificado = (p) => {
   setTimeout(() => { draw(); q.focus(); }, 0);
   return h('div', null,
     h('div', { class: 'card' }, q,
+      h('div', { class: 'row', style: 'justify-content:space-between;margin-top:8px' }, cnt),
+      h('details', { class: 'filt', open: !!(st.norma || st.grav || st.puntos || st.resp) }, h('summary', null, 'Filtros'),
       h('div', { style: 'display:grid;gap:8px;margin-top:10px' },
         chips('norma', [['CIR', 'Circulación'], ['LSV', 'Ley'], ['VEH', 'Vehículos'], ['CON', 'Conductores'], ['SOA', 'Seguro'], ['SDA', 'Seguro VPL'], ['EPC', 'Autoescuelas'], ['CRC', 'C. reconocimiento']]),
         chips('grav', [['Leve', 'Leve'], ['Grave', 'Grave'], ['Muy grave', 'Muy grave'], ['Aseguramiento', 'Aseguramiento']]),
         h('div', { class: 'row' }, h('button', { class: 'chip' + (st.puntos ? ' on' : ''), onclick: e => { st.puntos = !st.puntos; e.currentTarget.classList.toggle('on'); draw(); } }, 'Con puntos'),
-          h('select', { style: 'max-width:240px;min-height:36px;padding:4px 10px', onchange: e => { st.resp = e.target.value; draw(); } }, ['', 'Conductor', 'Titular', 'Arrendatario a largo plazo', 'Usuario', 'Peatón', 'Director', 'Profesor', 'Autor', 'Responsable', 'Propietario'].map(o => h('option', { value: o, selected: st.resp === o }, o ? 'Responsable: ' + o : 'Cualquier responsable'))), cnt))),
+          h('select', { style: 'max-width:240px;min-height:36px;padding:4px 10px', onchange: e => { st.resp = e.target.value; draw(); } }, ['', 'Conductor', 'Titular', 'Arrendatario a largo plazo', 'Usuario', 'Peatón', 'Director', 'Profesor', 'Autor', 'Responsable', 'Propietario'].map(o => h('option', { value: o, selected: st.resp === o }, o ? 'Responsable: ' + o : 'Cualquier responsable'))))))),
     res, h('p', { class: 'sub' }, `Fuente: ${D.codMeta ? D.codMeta.fuente + ', ' + D.codMeta.fecha : ''}. Importes y puntos tal como figuran en la guía; la gravedad «Aseguramiento» corresponde al régimen del seguro obligatorio.`));
 };
 VIEWS.ficha = (p) => {
