@@ -1,0 +1,51 @@
+ASISTENTE TRÁFICO · EDICIÓN SIN IA (v1.2)
+=========================================
+
+QUÉ ES
+Herramienta de consulta para el servicio de Tráfico, en un único archivo.
+Funciona sin internet y sin cuenta de ningún servicio.
+
+QUÉ INCLUYE
+- Codificado de infracciones DGT (guía de 07/10/2026): 972 códigos con
+  importe, puntos, responsable, observaciones y comentario técnico DGT.
+- Normativa íntegra por artículos (texto BOE):
+  LSV (RDLeg 6/2015), RGC (RD 1428/2003) y RGV (RD 2822/1998), consolidados a 26/06/2026;
+  Reglamento General de Conductores (RD 818/2009), consolidado a 06/12/2023;
+  Ley del seguro obligatorio (RDLeg 8/2004), consolidada a 18/02/2026;
+  Ley 5/2025 (disposiciones finales y adicionales); Código Penal (selección de tráfico).
+- Búsqueda por código, artículo o palabras ("móvil", "sin ITV"...), con filtros.
+- Registro de intervenciones con exportación a PDF, cifrado opcional con PIN.
+
+QUÉ NO INCLUYE
+La tipificación razonada con IA, el análisis de fotos, la redacción de comentarios
+y de exposiciones de hechos y el asistente jurídico. Esas funciones solo existen
+en la versión online dentro de Claude.
+
+CÓMO SE USA
+1. Guarda el archivo "Asistente-Trafico-sin-IA.html" en el ordenador.
+2. Ábrelo con doble clic (Chrome, Edge o Firefox).
+3. En Android: cópialo al móvil y ábrelo con Chrome desde "Archivos".
+   En iPhone el visor de archivos no ejecuta la app: úsalo en ordenador o Android.
+El historial se guarda solo en ese navegador y en ese equipo. Si borras los datos
+del navegador, se borra. Usa Ajustes > Copiar copia de seguridad.
+
+ACTUALIZAR LOS DATOS (menú «Actualizar datos»)
+- Codificado: sube la nueva guía de la DGT (.xls/.xlsx). Verás los códigos nuevos,
+  eliminados y los cambios de importe, puntos o gravedad antes de aplicarlo.
+- Normativa: sube el PDF del texto consolidado del BOE (o un .txt). Si la norma ya
+  está, se actualiza; si es nueva (ITV, tacógrafo, ADR...), se añade.
+- Siempre puedes «Deshacer» o volver al dato «Original».
+- Leer .xls/.xlsx y PDF necesita conexión a internet la primera vez (descarga el
+  lector). Los .txt funcionan sin conexión.
+- Lo que actualices se queda en tu navegador; no cambia el archivo de los demás.
+
+VIGENCIA
+Los datos son los de las fechas indicadas. Antes de usar un precepto, comprueba
+en www.boe.es que no ha cambiado. Cuando salga un codificado o una norma nueva,
+pide la versión actualizada del archivo.
+
+AVISO
+Herramienta independiente de apoyo. NO es una aplicación oficial de la Guardia
+Civil ni de la Dirección General de Tráfico, ni sustituye a sus sistemas e
+instrucciones. La calificación final corresponde al agente y a la autoridad
+competente. No guardes en ella datos personales innecesarios.
