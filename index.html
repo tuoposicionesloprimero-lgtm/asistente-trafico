@@ -725,6 +725,15 @@ const ICONS = {
 const ic = (n, s = 22) => { const sp = document.createElement('span'); sp.style.display = 'inline-flex'; sp.innerHTML = `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`; return sp; };
 function toast(t) { const el = h('div', { class: 'toast', role: 'status' }, t); document.body.append(el); setTimeout(() => el.remove(), 2600); }
 async function copyText(t) { try { await navigator.clipboard.writeText(t); toast('Copiado al portapapeles'); } catch (e) { modal('Copiar manualmente', h('textarea', { readonly: true, style: 'min-height:240px' }, t)); } }
+function pinNag() {
+  if (Vault.hasPin()) return; const n = (Store.get('pinNag', 0) || 0) + 1; Store.set('pinNag', n);
+  if (n !== 1 && n % 5 !== 0) return;
+  setTimeout(() => modal('🔒 Protege tus intervenciones', h('div', null,
+    h('p', { style: 'margin-top:0' }, 'Has guardado una intervención y tu historial no tiene PIN.'),
+    h('p', null, 'Si pierdes el móvil o alguien lo coge, podría ver los datos (matrículas, lugares, hechos). Con un PIN el historial se guarda cifrado y se bloquea solo tras unos minutos sin usar la app.'),
+    h('p', { class: 'sub', style: 'margin-bottom:0' }, 'Nada sale de tu móvil: el cifrado se hace en el propio dispositivo.')),
+    [{ t: 'Poner PIN ahora', cls: 'pri', fn: () => { go('ajustes'); } }]), 300);
+}
 function modal(title, body, actions = []) {
   const close = () => m.remove();
   const m = h('div', { class: 'modal', onclick: e => { if (e.target === m) close(); } },
@@ -782,7 +791,7 @@ const Vault = {
   },
   lock() { if (!this.hasPin()) return; this.key = null; this.cases = []; State.case = null; showLock(); },
   arm() { clearTimeout(this.timer); const min = Store.get('cfg', {}).autolock || 10; if (this.hasPin()) this.timer = setTimeout(() => this.lock(), min * 60000); },
-  async upsert(c) { c.actualizado = stamp(); const i = this.cases.findIndex(x => x.id === c.id); if (i >= 0) this.cases[i] = c; else this.cases.unshift(c); await this.persist(); },
+  async upsert(c) { c.actualizado = stamp(); const i = this.cases.findIndex(x => x.id === c.id); if (i >= 0) this.cases[i] = c; else this.cases.unshift(c); await this.persist(); pinNag(); },
   async remove(id) { this.cases = this.cases.filter(x => x.id !== id); await this.persist(); },
   async wipe() { this.cases = []; Store.del('cases'); Store.del('cases_enc'); await this.persist(); }
 };
