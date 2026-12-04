@@ -143,6 +143,25 @@ main{padding:20px max(16px,3vw) 110px;max-width:1120px;width:100%}
 .seg button{flex:1 1 auto;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--s2);cursor:pointer;font-weight:600;color:var(--ink)}
 .seg button.on{background:var(--y);border-color:var(--y);color:#111}
 .dchk{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink)}.dchk input{width:22px;height:22px;flex:none;margin-top:1px}
+.fhero{border-radius:18px;padding:18px;margin-bottom:12px;background:var(--s1);border:1px solid var(--line);border-top:6px solid var(--y)}
+.fhero.fg-l{border-top-color:#8fb7a0}.fhero.fg-m{border-top-color:#e0473c}
+.fcode{font:700 24px/1 "Barlow Semi Condensed",sans-serif;color:var(--g)}
+.fhecho{font-size:18px;line-height:1.4;margin:12px 0 14px}
+.fstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fstats div{background:var(--s2);border-radius:12px;padding:10px;text-align:center}
+.fstats small{display:block;color:var(--mut);font-size:12px;margin-bottom:4px}
+.fstats b{font:700 26px/1 "Barlow Semi Condensed",sans-serif;white-space:nowrap}
+.fstats .hasp b{color:var(--y)}
+.fresp{margin-top:12px;font-size:15px;color:var(--mut)}.fresp b{color:var(--ink)}
+.fnote{background:rgba(255,212,0,.1);border-left:4px solid var(--y);border-radius:0 12px 12px 0;padding:12px 14px;margin-bottom:12px;line-height:1.45}
+.fdet{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.fdet summary{cursor:pointer;font-weight:700;list-style:none;min-height:28px;display:flex;align-items:center}
+.fdet summary::-webkit-details-marker{display:none}
+.fdet summary::after{content:"▾";margin-left:auto;color:var(--y)}
+.fdet[open] summary::after{content:"▴"}
+.fdet p{margin:10px 0 0;line-height:1.45}.fdet dl{margin-top:10px}
+.fbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}
+.fbtns .btn{min-height:50px}
 </style>
 
 
@@ -1416,22 +1435,22 @@ function tipText(t) {
 }
 
 /* ---------- CODIFICADO ---------- */
-function fichaKV(o) {
+function fichaKV(o, compact) {
   const nmap = NORMA_DE_CODIGO[o.norma]; const nload = nmap && NORMAS.find(n => n.id === nmap && n.cargada);
   const prec = `${o.norma} art. ${o.art}${o.apt ? '.' + o.apt : ''}${o.inc ? ' ' + o.inc + ')' : ''} · opción ${o.opc}`;
   const califLSV = ['75', '76', '77'].includes(o.califArt);
   return h('dl', { class: 'kv' },
-    h('dt', null, 'Código de denuncia'), h('dd', null, h('b', { class: 'code' }, o.id)),
-    h('dt', null, 'Hecho denunciado'), h('dd', null, o.hecho),
+    ...(compact ? [] : [h('dt', null, 'Código de denuncia'), h('dd', null, h('b', { class: 'code' }, o.id))]),
+    ...(compact ? [] : [h('dt', null, 'Hecho denunciado'), h('dd', null, o.hecho)]),
     h('dt', null, 'Norma'), h('dd', null, NORMA_NOMBRE[o.norma] || o.norma),
     h('dt', null, 'Precepto infringido'), h('dd', null, nload ? h('button', { class: 'lnk', onclick: () => go('articulo', { norma: nmap, n: o.norma === 'SDA' ? 'Disposición adicional primera' : o.art }) }, o.norma === 'SDA' ? 'Ley 5/2025, disposición adicional primera' : prec) : h('span', null, prec, h('span', { class: 'sub' }, ' (texto no cargado en la app)'))),
     h('dt', null, 'Precepto calificador'), h('dd', null, califLSV ? h('button', { class: 'lnk', onclick: () => go('articulo', { norma: 'lsv', n: o.califArt }) }, `LSV art. ${o.califArt}.${o.califApt}${o.califInc ? ' ' + o.califInc : ''}`) : `art. ${o.califArt}.${o.califApt} (según codificado)`),
     o.lsvArt ? h('dt', null, 'Precepto LSV desarrollado') : null, o.lsvArt ? h('dd', null, h('button', { class: 'lnk', onclick: () => go('articulo', { norma: 'lsv', n: o.lsvArt }) }, `LSV art. ${o.lsvArt}${o.lsvApt ? '.' + o.lsvApt : ''}${o.lsvInc ? ' ' + o.lsvInc : ''}`)) : null,
     h('dt', null, 'Precepto sancionador'), h('dd', null, h('button', { class: 'lnk', onclick: () => go('articulo', { norma: 'lsv', n: '80' }) }, 'LSV art. 80'), ' (tipos) · ', h('button', { class: 'lnk', onclick: () => go('articulo', { norma: 'lsv', n: '81' }) }, 'art. 81'), ' (graduación)', o.norma === 'SOA' || o.norma === 'SDA' ? h('span', null, ' · aseguramiento: ', h('button', { class: 'lnk', onclick: () => go('articulo', { norma: 'lsoa', n: '3' }) }, 'LSOA art. 3')) : null),
-    h('dt', null, 'Calificación'), h('dd', null, grav(o)),
-    h('dt', null, 'Multa'), h('dd', { class: 'mono' }, h('b', null, fmtEur(o.multa)), o.reducido ? ' · pronto pago ' + fmtEur(o.reducido) : ''),
-    h('dt', null, 'Pérdida de puntos'), h('dd', null, pts(o.ptos), o.ptos ? ' puntos' : ' No procede'),
-    h('dt', null, 'Responsable'), h('dd', null, o.resp.join(', '), ' · ', h('button', { class: 'lnk', onclick: () => go('articulo', { norma: 'lsv', n: '82' }) }, 'LSV art. 82')),
+    ...(compact ? [] : [h('dt', null, 'Calificación'), h('dd', null, grav(o))]),
+    ...(compact ? [] : [h('dt', null, 'Multa'), h('dd', { class: 'mono' }, h('b', null, fmtEur(o.multa)), o.reducido ? ' · pronto pago ' + fmtEur(o.reducido) : '')]),
+    ...(compact ? [] : [h('dt', null, 'Pérdida de puntos'), h('dd', null, pts(o.ptos), o.ptos ? ' puntos' : ' No procede')]),
+    ...(compact ? [] : [h('dt', null, 'Responsable'), h('dd', null, o.resp.join(', '), ' · ', h('button', { class: 'lnk', onclick: () => go('articulo', { norma: 'lsv', n: '82' }) }, 'LSV art. 82'))]),
     h('dt', null, 'Materia'), h('dd', null, o.materia),
     o.ref && o.ref !== '0000' ? h('dt', null, 'Referencial / numeral') : null, o.ref && o.ref !== '0000' ? h('dd', null, `${o.ref} / ${o.numeral}`) : null,
     h('dt', null, 'Procedimiento abreviado'), h('dd', null, o.abrev || '—'));
@@ -1456,15 +1475,27 @@ VIEWS.codificado = (p) => {
 };
 VIEWS.ficha = (p) => {
   const o = byCode(p.id); if (!o) return h('div', { class: 'note r' }, 'Código no encontrado.');
-  const rel = D.cod.filter(r => r.norma === o.norma && r.art === o.art && r.id !== o.id).slice(0, 12);
+  const rel = D.cod.filter(r => r.norma === o.norma && r.art === o.art && r.id !== o.id);
   const ficha = () => [`${o.id} — ${o.grav}`, o.hecho, `Norma: ${NORMA_NOMBRE[o.norma] || o.norma}`, `Calificación: art. ${o.califArt}.${o.califApt}`, `Multa: ${fmtEur(o.multa)} (reducida ${fmtEur(o.reducido)})`, `Puntos: ${o.ptos}`, `Responsable: ${o.resp.join(', ')}`, o.obsHecho && `Observaciones: ${o.obsHecho}`, o.coment && `Comentario DGT: ${o.coment}`].filter(Boolean).join('\n');
-  return h('div', null,
-    h('div', { class: 'card' }, h('div', { class: 'row', style: 'justify-content:space-between;margin-bottom:12px' }, h('div', null, h('div', { class: 'code', style: 'font-size:26px' }, o.id), h('div', { class: 'row', style: 'margin-top:6px' }, grav(o), h('span', { class: 'badge b-ok' }, '✓ Codificado DGT ' + (D.codMeta || {}).fecha))), h('div', { class: 'money' }, h('b', { style: 'font-size:34px' }, fmtEur(o.multa)), h('small', null, 'reducida ' + fmtEur(o.reducido)), h('div', { style: 'margin-top:6px' }, pts(o.ptos), ' puntos'))),
-      h('p', { style: 'font-size:18px;margin:0 0 14px' }, o.hecho), fichaKV(o)),
-    o.obsHecho ? h('div', { class: 'card' }, h('h3', null, 'Observaciones del hecho (DGT)'), h('p', { style: 'margin:0' }, o.obsHecho)) : null,
-    o.coment ? h('div', { class: 'card' }, h('h3', null, 'Comentario técnico (DGT)'), h('p', { style: 'margin:0' }, o.coment)) : null,
-    h('div', { class: 'row', style: 'margin-bottom:14px' }, h('button', { class: 'btn pri', onclick: () => go('comentarios', { codigo: o.id }) }, ic('pen', 18), 'Redactar comentario de denuncia'), h('button', { class: 'btn', onclick: () => copyText(ficha()) }, ic('copy', 16), 'Copiar ficha'), h('button', { class: 'btn', onclick: () => go('consulta', { q: `Explícame el encaje y los requisitos de acreditación de la infracción ${o.id}: ${o.hecho}` }) }, 'Preguntar al asistente')),
-    rel.length ? h('div', null, h('h3', { style: 'font-size:18px;margin:10px 0' }, `Otras opciones de ${o.norma} art. ${o.art}`), rel.map(x => infRow(x))) : null);
+  const gcls = { 'Leve': 'fg-l', 'Grave': 'fg-g', 'Muy grave': 'fg-m' }[o.grav] || 'fg-g';
+  return h('div', { class: 'fx' },
+    h('div', { class: 'fhero ' + gcls },
+      h('div', { class: 'row', style: 'justify-content:space-between' }, h('span', { class: 'fcode' }, o.id), grav(o)),
+      h('p', { class: 'fhecho' }, o.hecho),
+      h('div', { class: 'fstats' },
+        h('div', null, h('small', null, 'Multa'), h('b', null, fmtEur(o.multa))),
+        h('div', null, h('small', null, 'Pronto pago'), h('b', null, o.reducido ? fmtEur(o.reducido) : '—')),
+        h('div', { class: o.ptos ? 'hasp' : '' }, h('small', null, 'Puntos'), h('b', null, o.ptos ? '−' + o.ptos : '0'))),
+      h('div', { class: 'fresp' }, '👤 Responsable: ', h('b', null, o.resp.join(', ')))),
+    o.obsHecho ? h('div', { class: 'fnote' }, h('b', null, '✍️ En el boletín: '), o.obsHecho) : null,
+    o.coment ? h('details', { class: 'fdet', open: o.coment.length < 260 }, h('summary', null, '💬 Comentario técnico DGT'), h('p', null, o.coment)) : null,
+    h('div', { class: 'fbtns' },
+      h('button', { class: 'btn pri', onclick: () => copyText(ficha()) }, ic('copy', 18), 'Copiar ficha'),
+      OFFLINE ? null : h('button', { class: 'btn', onclick: () => go('comentarios', { codigo: o.id }) }, ic('pen', 18), 'Redactar comentario'),
+      OFFLINE ? null : h('button', { class: 'btn', onclick: () => go('consulta', { q: `Explícame el encaje y los requisitos de acreditación de la infracción ${o.id}: ${o.hecho}` }) }, ic('chat', 18), 'Preguntar')),
+    h('details', { class: 'fdet' }, h('summary', null, '📖 Preceptos y datos jurídicos'), fichaKV(o, true)),
+    rel.length ? h('details', { class: 'fdet' }, h('summary', null, `🔀 Otras opciones del ${o.norma} art. ${o.art} (${rel.length})`), h('div', { style: 'margin-top:10px' }, rel.slice(0, 30).map(x => infRow(x)))) : null,
+    h('p', { class: 'sub', style: 'text-align:center' }, '✓ Datos de la guía codificada DGT ' + ((D.codMeta || {}).fecha || '')));
 };
 
 /* ---------- ANÁLISIS FOTOGRÁFICO ---------- */
